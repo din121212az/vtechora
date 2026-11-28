@@ -103,7 +103,7 @@ async function feedView() {
 
 async function loadPosts(list) {
   const { data, error } = await sb.from("posts")
-    .select("id,content,image_url,created_at,user_id,profiles(name),likes(user_id)")
+    .select("id,content,image_url,created_at,user_id,profiles!posts_user_id_fkey(name),likes(user_id)")
     .order("created_at", { ascending: false }).limit(50);
   list.replaceChildren();
   if (error) { list.append(h("div", { class: "msg" }, error.message)); return; }
