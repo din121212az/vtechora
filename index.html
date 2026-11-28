@@ -135,7 +135,7 @@ async function render() {
   app.replaceChildren();
   const out = h("button", { class: "ghost" }, "লগআউট");
   out.onclick = () => sb.auth.signOut();
-  app.append(h("header", {}, h("div", { class: "logo" }, "V Techora", h("small", {}, "Connect • Share • Grow")), me ? out : null));
+  app.append(h("header", {}, h("div", { class: "logo" }, "V Techora", h("small", {}, "Connect • Share • Grow (v2)")), me ? out : null));
   app.append(me ? await feedView() : authView());
 }
 sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") render(); });
