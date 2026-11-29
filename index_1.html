@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>V Techora</title>
+<style>
+:root{--blue:#1f5eff;--navy:#0b1f66;--sky:#eaf1ff;--line:#d6e2ff;--bg:#f4f8ff;--red:#e5384f;--green:#1faa4b;--grad:linear-gradient(90deg,#00c6ff,#1f5eff 55%,#b04cff)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--navy);padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:20;background:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+.av{width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;position:relative;flex:none;border:2px solid #fff;box-shadow:0 0 0 2px var(--line)}
+.av i{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fff}
+.brand{flex:1;display:flex;align-items:center;gap:6px;min-width:0}
+.brand b{font-size:21px;font-weight:800;display:block;line-height:1}
+.brand small{display:block;font-size:10.5px;color:var(--blue);margin-top:2px;white-space:nowrap}
+.rb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--sky);font-size:18px;color:var(--navy);padding:0;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 12px 4px;max-width:600px;margin:0 auto}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 2px 7px;text-align:center;font-size:12px;font-weight:600;color:var(--navy)}
+.tile span{display:block;font-size:24px;line-height:1.2}
+.tile.on{border-bottom:3px solid var(--blue)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;max-width:600px;margin:0 auto;scrollbar-width:none}
+.chip{flex:none;border:0;border-radius:999px;padding:9px 16px;background:var(--sky);color:var(--navy);font-weight:600;font-size:14px}
+.chip.on{background:var(--blue);color:#fff}
+main{max-width:600px;margin:0 auto;padding:4px 12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px}
+input,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;margin-bottom:8px;background:var(--sky);color:var(--navy)}
+button{font:inherit;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:12px 22px;background:var(--grad);color:#fff;font-weight:700}
+.btn:disabled{opacity:.6}
+.link{background:none;border:0;color:var(--blue);padding:8px;display:block;margin:6px auto 0;font-weight:600}
+.msg{font-size:14px;color:var(--red);min-height:18px;margin-bottom:6px}.msg.ok{color:var(--green)}
+.post .top{display:flex;gap:10px;align-items:center}
+.post .who{font-weight:700}.post .time{font-size:12.5px;color:#6b7bb0}
+.post p{margin:10px 0 4px;white-space:pre-wrap;font-size:16px}
+.post img{width:100%;border-radius:12px;margin-top:8px;display:block}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+.act{background:var(--sky);border:0;border-radius:12px;padding:9px 2px;color:var(--blue);font-weight:600;font-size:14px}
+.act.on{color:var(--green)}
+.del{background:none;border:0;color:#6b7bb0;font-size:20px;margin-left:auto}
+.empty{text-align:center;color:#6b7bb0;padding:30px 10px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);align-items:end;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:20}
+.bar button{background:none;border:0;color:var(--blue);font-weight:600;font-size:12px;padding:4px 0}
+.bar button span{display:block;font-size:24px}
+.bar .live{margin-top:-26px}
+.bar .live span{width:58px;height:58px;border-radius:50%;background:var(--grad);margin:0 auto 2px;display:flex;align-items:center;justify-content:center;font-size:26px;border:4px solid #fff;box-shadow:0 4px 14px rgba(31,94,255,.35)}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(11,31,102,.94);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;max-width:90%;text-align:center}
+.hero{text-align:center;padding:26px 0 14px}.hero b{font-size:28px}.hero small{display:block;color:var(--blue);margin-top:4px}
+.auth{padding-bottom:70px;position:relative}
+.topbtns{display:flex;justify-content:space-between;padding:6px 0}
+.pill{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:9px 16px;font-weight:700}
+.auth .hero{padding:6px 0 4px}.auth .hero svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.auth h2{font-size:30px;margin:10px 0 2px}.sub{margin:0 0 14px;color:#4a5a8f;font-size:17px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tab{border:0;border-radius:18px;padding:12px 6px;background:var(--sky);color:var(--blue);text-align:center}
+.tab.on{background:var(--grad);color:#fff}.tab b{display:block;font-size:17px}.tab small{font-size:13px;font-weight:700}
+.fld{display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #bcd3ee;border-radius:18px;padding:12px 14px;margin-bottom:12px}
+.fld .ic{width:46px;height:46px;border-radius:50%;background:var(--sky);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.fld .fb{flex:1;min-width:0}.fld small{display:block;font-weight:700;font-size:14px;margin-bottom:2px}
+.fld input{border:0;background:none;padding:2px 0;margin:0;font-size:17px;outline:0}
+.btn.big{width:100%;padding:16px;font-size:19px}
+.rowr{display:flex;justify-content:flex-end;margin-top:14px}.link.r{margin:0;font-size:16px}
+.blobs{position:fixed;left:0;right:0;bottom:0;height:44px;display:flex;pointer-events:none;z-index:1}
+.blobs i{flex:1;background:#00a8e8;border-radius:40px 40px 0 0}.blobs i+i{background:#6a00e8}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+const sb = supabase.createClient(
+  "https://taxpvvbrmugfhqeupoku.supabase.co",
+  "sb_publishable_h6ZdSDLCk_BxZusQD2aRvQ_dPGGYqcj"
+);
+const app = document.getElementById("app");
+let me = null, signupMode = false, toastTimer = 0, feedList = null, composer = null;
+
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in (props || {})) {
+    if (k === "class") e.className = props[k];
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => { if (c != null) e.append(c.nodeType ? c : document.createTextNode(c)); });
+  return e;
+}
+function toast(t) {
+  document.querySelectorAll(".toast").forEach(x => x.remove());
+  const el = h("div", { class: "toast" }, t);
+  document.body.append(el);
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.remove(), 2200);
+}
+const soon = name => () => toast(name + " শীঘ্রই আসছে");
+function bn(n) { return Number(n).toLocaleString("bn-BD"); }
+function ago(d) {
+  const s = Math.max(1, Math.floor((Date.now() - new Date(d)) / 1000));
+  if (s < 60) return "এইমাত্র";
+  if (s < 3600) return bn(Math.floor(s / 60)) + " মিনিট আগে";
+  if (s < 86400) return bn(Math.floor(s / 3600)) + " ঘণ্টা আগে";
+  return bn(Math.floor(s / 86400)) + " দিন আগে";
+}
+function initial(name) { return (name || "U").trim().charAt(0).toUpperCase(); }
+function logo() {
+  const ns = "http://www.w3.org/2000/svg";
+  const wrap = document.createElement("div");
+  wrap.innerHTML = '<svg width="34" height="34" viewBox="0 0 40 40"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00c6ff"/><stop offset="1" stop-color="#b04cff"/></linearGradient></defs><path d="M3 5h9l8 19 8-19h9L24 36q-4 5-8 0z" fill="url(#g)"/></svg>';
+  return wrap.firstChild;
+}
+function header() {
+  const name = me && me.user_metadata ? me.user_metadata.name : "";
+  const menu = h("button", { class: "rb", "aria-label": "মেনু" }, "☰");
+  menu.onclick = () => { if (confirm("লগআউট করবেন?")) sb.auth.signOut(); };
+  const search = h("button", { class: "rb", "aria-label": "সার্চ" }, "🔍");
+  search.onclick = soon("সার্চ");
+  return h("header", {},
+    me ? h("div", { class: "av" }, initial(name), h("i")) : null,
+    h("div", { class: "brand" }, logo(), h("div", {}, h("b", {}, "V Techora"), h("small", {}, "Connect • Share • Grow  (v3)"))),
+    me ? search : null, me ? menu : null);
+}
+
+function field(icon, label, input) {
+  return h("label", { class: "fld" }, h("div", { class: "ic" }, icon), h("div", { class: "fb" }, h("small", {}, label), input));
+}
+function authView() {
+  const msg = h("div", { class: "msg" });
+  const name = h("input", { placeholder: "আপনার নাম" });
+  const email = h("input", { type: "email", placeholder: "example@gmail.com", autocomplete: "email" });
+  const pass = h("input", { type: "password", placeholder: "কমপক্ষে ৬ অক্ষর", autocomplete: signupMode ? "new-password" : "current-password" });
+  const go = h("button", { class: "btn big" }, signupMode ? "✨ একাউন্ট খুলুন" : "📧 লগইন করুন");
+  go.onclick = async () => {
+    msg.className = "msg"; msg.textContent = ""; go.disabled = true;
+    let r;
+    if (signupMode) {
+      r = await sb.auth.signUp({ email: email.value.trim(), password: pass.value, options: { data: { name: name.value.trim() || "User" } } });
+      if (!r.error && !r.data.session) { msg.className = "msg ok"; msg.textContent = "ইমেইলে পাঠানো লিংকে ক্লিক করে একাউন্ট চালু করুন।"; }
+    } else {
+      r = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pass.value });
+    }
+    if (r.error) msg.textContent = r.error.message;
+    go.disabled = false;
+  };
+  const toggle = h("button", { class: "link r" }, signupMode ? "লগইনে ফিরুন ❯" : "Create New Account ❯");
+  toggle.onclick = () => { signupMode = !signupMode; render(); };
+  const lang = h("button", { class: "pill" }, "🌐 Language ⌄"); lang.onclick = soon("ভাষা পরিবর্তন");
+  const mode = h("button", { class: "pill" }, "☀️ 🌙"); mode.onclick = soon("ডার্ক মোড");
+  const tabMail = h("div", { class: "tab on" }, h("b", {}, "📧 Gmail Login"), h("small", {}, "পাসওয়ার্ড দিয়ে"));
+  const tabMob = h("button", { class: "tab" }, h("b", {}, "📱 Mobile Login"), h("small", {}, "শীঘ্রই আসছে")); tabMob.onclick = soon("মোবাইল লগইন");
+  return h("main", { class: "auth" },
+    h("div", { class: "topbtns" }, lang, mode),
+    h("div", { class: "hero" }, logo(), h("b", {}, "V Techora"), h("small", {}, "Connect • Share • Grow")),
+    h("h2", {}, signupMode ? "Create Account" : "Welcome Back!"),
+    h("p", { class: "sub" }, signupMode ? "নতুন একাউন্ট খুলে যাত্রা শুরু করুন" : "Login to continue your journey"),
+    h("div", { class: "tabs" }, tabMail, tabMob),
+    signupMode ? field("👤", "নাম", name) : null,
+    field("📧", "Gmail address", email),
+    field("🔒", "পাসওয়ার্ড", pass),
+    msg, go,
+    h("div", { class: "rowr" }, toggle),
+    h("div", { class: "blobs" }, h("i"), h("i")));
+}
+
+function tiles() {
+  const items = [["🏠", "Home", true], ["🎬", "Short"], ["💬", "Message"], ["▶️", "Video"], ["✏️", "Pick"]];
+  return h("div", { class: "tiles" }, items.map(([ic, t, on]) => {
+    const b = h("button", { class: "tile" + (on ? " on" : "") }, h("span", {}, ic), t);
+    if (!on) b.onclick = soon(t);
+    return b;
+  }));
+}
+function chips() {
+  return h("div", { class: "chips" }, ["🔥 For You", "👥 Following", "📈 Trending", "🎵 Music", "🎮 Gaming"].map((t, i) => {
+    const b = h("button", { class: "chip" + (i === 0 ? " on" : "") }, t);
+    if (i) b.onclick = soon(t.slice(2));
+    return b;
+  }));
+}
+function bottomBar() {
+  const mk = (ic, t, fn, cls) => { const b = h("button", { class: cls || "" }, h("span", {}, ic), t); b.onclick = fn; return b; };
+  return h("nav", { class: "bar" },
+    mk("👥", "Friends", soon("ফ্রেন্ডস")),
+    mk("🔔", "Notification", soon("নোটিফিকেশন")),
+    mk("📡", "Live", soon("লাইভ"), "live"),
+    mk("⬆️", "Upload", () => { window.scrollTo({ top: 0, behavior: "smooth" }); if (composer) composer.focus(); }),
+    mk("⬇️", "Download", soon("ভিডিও ডাউনলোড")));
+}
+
+function feedView() {
+  const list = h("div", {}, h("div", { class: "empty" }, "লোড হচ্ছে..."));
+  feedList = list;
+  composer = h("textarea", { rows: "3", placeholder: "আপনার মনে কী আছে?" });
+  const file = h("input", { type: "file", accept: "image/*" });
+  const msg = h("div", { class: "msg" });
+  const btn = h("button", { class: "btn" }, "পোস্ট করুন");
+  btn.onclick = async () => {
+    msg.textContent = "";
+    if (!composer.value.trim() && !file.files[0]) { msg.textContent = "কিছু লিখুন বা ছবি দিন।"; return; }
+    btn.disabled = true; btn.textContent = "পোস্ট হচ্ছে...";
+    try {
+      let url = null;
+      const f = file.files[0];
+      if (f) {
+        const path = me.id + "/" + Date.now() + "-" + f.name.replace(/[^\w.-]/g, "_");
+        const up = await sb.storage.from("media").upload(path, f);
+        if (up.error) throw up.error;
+        url = sb.storage.from("media").getPublicUrl(path).data.publicUrl;
+      }
+      const ins = await sb.from("posts").insert({ user_id: me.id, content: composer.value.trim(), image_url: url });
+      if (ins.error) throw ins.error;
+      composer.value = ""; file.value = "";
+      toast("পোস্ট হয়েছে");
+    } catch (e) { msg.textContent = e.message || "কিছু একটা সমস্যা হয়েছে"; }
+    btn.disabled = false; btn.textContent = "পোস্ট করুন";
+    loadPosts(list);
+  };
+  loadPosts(list);
+  return h("main", {}, h("div", { class: "card" }, composer, file, msg, btn), list);
+}
+
+async function loadPosts(list) {
+  const { data, error } = await sb.from("posts")
+    .select("id,content,image_url,created_at,user_id,profiles!posts_user_id_fkey(name),likes(user_id)")
+    .order("created_at", { ascending: false }).limit(50);
+  list.replaceChildren();
+  if (error) { list.append(h("div", { class: "msg" }, error.message)); return; }
+  if (!data.length) { list.append(h("div", { class: "empty" }, "এখনো কোনো পোস্ট নেই। প্রথম পোস্টটি আপনিই করুন!")); return; }
+  data.forEach(p => {
+    const nm = p.profiles ? p.profiles.name : "User";
+    const liked = p.likes.some(l => l.user_id === me.id);
+    const like = h("button", { class: "act" + (liked ? " on" : "") }, "💚 " + bn(p.likes.length));
+    like.onclick = async () => {
+      if (liked) await sb.from("likes").delete().eq("post_id", p.id).eq("user_id", me.id);
+      else await sb.from("likes").insert({ post_id: p.id, user_id: me.id });
+      loadPosts(list);
+    };
+    const com = h("button", { class: "act" }, "💬 ০"); com.onclick = soon("কমেন্ট");
+    const sh = h("button", { class: "act" }, "↗ শেয়ার");
+    sh.onclick = () => {
+      if (navigator.share) navigator.share({ text: p.content || "V Techora", url: location.href }).catch(() => {});
+      else toast("শেয়ার এই ডিভাইসে চালু নেই");
+    };
+    const imgOk = p.image_url && p.image_url.startsWith("https://");
+    const dl = h("button", { class: "act" }, "⬇");
+    dl.onclick = () => { if (imgOk) window.open(p.image_url, "_blank"); else toast("ডাউনলোড করার মতো ছবি নেই"); };
+    const del = p.user_id === me.id ? h("button", { class: "del", "aria-label": "মুছুন" }, "🗑") : null;
+    if (del) del.onclick = async () => {
+      if (confirm("পোস্টটি মুছে ফেলবেন?")) { await sb.from("posts").delete().eq("id", p.id); loadPosts(list); }
+    };
+    list.append(h("div", { class: "card post" },
+      h("div", { class: "top" }, h("div", { class: "av" }, initial(nm)),
+        h("div", {}, h("div", { class: "who" }, nm), h("div", { class: "time" }, ago(p.created_at) + " 🌐")), del),
+      p.content ? h("p", {}, p.content) : null,
+      imgOk ? h("img", { src: p.image_url, alt: "" }) : null,
+      h("div", { class: "acts" }, like, com, sh, dl)));
+  });
+}
+
+async function render() {
+  const { data } = await sb.auth.getSession();
+  me = data.session ? data.session.user : null;
+  app.replaceChildren(...(me ? [header()] : []));
+  if (me) app.append(tiles(), chips(), feedView(), bottomBar());
+  else app.append(authView());
+}
+sb.auth.onAuthStateChange((ev) => { if (ev === "SIGNED_IN" || ev === "SIGNED_OUT") render(); });
+render();
+</script>
+</body>
+</html>
